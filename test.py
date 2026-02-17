@@ -1,17 +1,16 @@
-from agri_model import predict_crop_outcome, generate_recommendations
+from agri_model import predict_crop_outcome
 
-inputs = {
+test_input = {
     "crop_type": "wheat",
-    "soil_moisture": 22,
-    "soil_ph": 5.2,
-    "temperature": 32,
+    "soil_moisture": 30,
+    "soil_ph": 6.2,
+    "temperature": 29,
     "humidity": 85,
-    "rainfall": 40,
+    "rainfall": 120,
     "region": "Maharashtra"
 }
 
-prediction = predict_crop_outcome(**inputs)
-recommendations = generate_recommendations(**inputs, prediction_output=prediction)
+result = predict_crop_outcome(**test_input)
 
-print("Prediction:", prediction)
-print("Recommendations:", recommendations)
+print("Test Input:", test_input)
+print("Prediction Output:", result)

@@ -17,7 +17,10 @@ def predict_crop_outcome(
     features = np.array([[soil_moisture, soil_ph, temperature, humidity, rainfall]])
 
     yield_prediction = float(yield_model.predict(features)[0])
-    yield_prediction = round(max(yield_prediction, 0), 2)
+    yield_prediction = max(yield_prediction, 0)    
+    yield_prediction = min(yield_prediction, 8)     
+    yield_prediction = round(yield_prediction, 2)
+
 
     disease_prob = disease_model.predict_proba(features)[0][1]
     disease_score = round(disease_prob * 100, 2)
