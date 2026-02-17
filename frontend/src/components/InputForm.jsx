@@ -2,24 +2,18 @@ import React, { useState } from 'react';
 import LoadingSpinner from './LoadingSpinner.jsx';
 
 const CROP_TYPES = ['wheat', 'rice', 'corn', 'soybean', 'cotton'];
-const REGIONS = ['north', 'south', 'east', 'west', 'central'];
+const REGIONS = ['Delhi', 'Mumbai', 'Bangalore', 'Chennai', 'Kolkata', 'Hyderabad', 'Pune', 'Jaipur', 'Lucknow', 'Ahmedabad'];
 
 const initialFormData = {
   crop_type: '',
   soil_moisture: '',
   soil_ph: '',
-  temperature: '',
-  humidity: '',
-  rainfall: '',
   region: '',
 };
 
 const validationRules = {
   soil_moisture: { min: 0, max: 100, label: 'Soil Moisture' },
   soil_ph: { min: 4, max: 9, label: 'Soil pH' },
-  temperature: { min: 0, max: 50, label: 'Temperature' },
-  humidity: { min: 0, max: 100, label: 'Humidity' },
-  rainfall: { min: 0, max: 300, label: 'Rainfall' },
 };
 
 const formStyle = {
@@ -191,9 +185,6 @@ export default function InputForm({ onSubmit, isLoading, apiError }) {
       crop_type: formData.crop_type,
       soil_moisture: Number(formData.soil_moisture),
       soil_ph: Number(formData.soil_ph),
-      temperature: Number(formData.temperature),
-      humidity: Number(formData.humidity),
-      rainfall: Number(formData.rainfall),
       region: formData.region,
     };
 
@@ -261,48 +252,6 @@ export default function InputForm({ onSubmit, isLoading, apiError }) {
             disabled={isLoading}
           />
           {errors.soil_ph && <div style={errorStyle}>{errors.soil_ph}</div>}
-        </div>
-
-        <div style={fieldStyle}>
-          <label style={labelStyle}>Temperature (°C)</label>
-          <input
-            type="number"
-            name="temperature"
-            value={formData.temperature}
-            onChange={handleChange}
-            style={errors.temperature ? inputErrorStyle : inputStyle}
-            placeholder="0–50"
-            disabled={isLoading}
-          />
-          {errors.temperature && <div style={errorStyle}>{errors.temperature}</div>}
-        </div>
-
-        <div style={fieldStyle}>
-          <label style={labelStyle}>Humidity (%)</label>
-          <input
-            type="number"
-            name="humidity"
-            value={formData.humidity}
-            onChange={handleChange}
-            style={errors.humidity ? inputErrorStyle : inputStyle}
-            placeholder="0–100"
-            disabled={isLoading}
-          />
-          {errors.humidity && <div style={errorStyle}>{errors.humidity}</div>}
-        </div>
-
-        <div style={fieldStyle}>
-          <label style={labelStyle}>Rainfall (mm)</label>
-          <input
-            type="number"
-            name="rainfall"
-            value={formData.rainfall}
-            onChange={handleChange}
-            style={errors.rainfall ? inputErrorStyle : inputStyle}
-            placeholder="0–300"
-            disabled={isLoading}
-          />
-          {errors.rainfall && <div style={errorStyle}>{errors.rainfall}</div>}
         </div>
 
         <div style={fieldStyle}>
